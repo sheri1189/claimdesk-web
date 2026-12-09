@@ -1,4 +1,4 @@
-import { ArrowRight, Archive, BarChart3, BellRing, Building2, Camera, Check, ChevronDown, ClipboardCheck, Clock, Eye, FileDown, FileText, Lock, Plane, Scale, Server, Ship, ShieldCheck, Timer, Truck, Users, Wallet, X } from 'lucide-react';
+import { ArrowRight, Archive, ClipboardPlus, FileCheck, HandCoins, BarChart3, BellRing, Building2, Camera, Check, ChevronDown, ClipboardCheck, Clock, Eye, FileDown, FileText, Lock, Plane, Scale, Server, Ship, ShieldCheck, Timer, Truck, Users, Wallet, X } from 'lucide-react';
 import Link from 'next/link';
 import { DownloadSection } from '@/components/site/Download';
 import { SiteFooter, SiteHeader } from '@/components/site/Chrome';
@@ -9,6 +9,7 @@ import { Reveal, SpotCard } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { StoreButtons } from '@/components/site/StoreButtons';
 import { Tilt } from '@/components/site/Tilt';
+import { TiltedPhone } from '@/components/site/TiltedPhone';
 import { TrackCard } from '@/components/site/TrackCard';
 import { Track } from '@/components/site/Track';
 
@@ -21,11 +22,14 @@ const small = [
   { icon: Wallet, title: 'Recovery ledger', text: 'Record payments. Recovered amounts and balances update by themselves.' },
 ];
 
+// Photo: Logan Voss on Unsplash (free licence). Swap this URL, or a /bg/ file, to change the picture.
+const HOW_BG = 'https://images.unsplash.com/photo-1724364552281-dbed323c4633?fm=jpg&q=70&w=2000&auto=format&fit=crop';
+
 const steps = [
-  { title: 'Log the claim', text: 'Type it in, snap photos, or paste the customer email and let ClaimDesk fill the form.' },
-  { title: 'See the deadlines', text: 'Notice deadline, time bar and liability limit appear straight away.' },
-  { title: 'Build the file', text: 'Tick off the evidence checklist, draft the letters and export the claim pack.' },
-  { title: 'Chase and recover', text: 'Follow the suggested next step, record payments and close the case.' },
+  { icon: ClipboardPlus, title: 'Log the claim', text: 'Type it in, snap photos, or paste the customer email and let ClaimDesk fill the form.' },
+  { icon: Timer, title: 'See the deadlines', text: 'Notice deadline, time bar and liability limit appear straight away.' },
+  { icon: FileCheck, title: 'Build the file', text: 'Tick off the evidence checklist, draft the letters and export the claim pack.' },
+  { icon: HandCoins, title: 'Chase and recover', text: 'Follow the suggested next step, record payments and close the case.' },
 ];
 
 const regimes = [
@@ -134,20 +138,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Live tracking style section */}
-        <section className="cloud-soft px-5 py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-            <Reveal>
-              <Eyebrow>Deadlines</Eyebrow>
-              <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Know exactly <span className="serif-i text-primary">when it is due.</span></h2>
-              <p className="mt-5 max-w-md text-muted">No more guessing. Pick the regime, the claim type and the delivery date. ClaimDesk shows the notice deadline, the time bar and the liability limit, with the rule and its source beside each one.</p>
-              <ul className="mt-6 space-y-3">{['Air, road, sea and UK forwarding terms built in', 'Rule and source shown beside every date', 'Colour-coded urgency across all your cases'].map((p) => <li key={p} className="flex items-start gap-3 text-sm text-soft"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"><Check className="h-3.5 w-3.5" aria-hidden /></span>{p}</li>)}</ul>
-              <Link href="#features" className="btn-grad mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-bold text-white">Explore features <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            </Reveal>
-            <Reveal delay={120}><TrackCard /></Reveal>
-          </div>
-        </section>
-
         {/* Bento features */}
         <section id="features" className="cloud-soft scroll-mt-20 px-5 pb-24">
           <div className="mx-auto max-w-6xl">
@@ -170,25 +160,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Indigo band: steps + coverage */}
-        <section id="how" data-theme="dark" className="sec-indigo scroll-mt-20 px-5 py-24 text-text">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr]">
+        {/* Steps on a photo-style background with a tilted phone */}
+        <section id="how" data-theme="dark" className="relative z-20 scroll-mt-20 px-5 pt-24 text-text">
+          <div className="absolute inset-0 overflow-hidden" aria-hidden>
+            <div className="absolute inset-0 bg-[#0a1050] bg-cover bg-[position:50%_72%]" style={{ backgroundImage: `url('${HOW_BG}')` }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8,14,80,.80) 0%, rgba(10,20,110,.68) 50%, rgba(6,10,60,.88) 100%)' }} />
+          </div>
+          <div className="relative mx-auto max-w-6xl text-center">
             <Reveal>
-              <Eyebrow>Simple process</Eyebrow>
-              <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">Recovering in <span className="serif-i">4 simple steps.</span></h2>
-              <div className="step mt-10 max-w-sm p-5 text-sm text-white/85">
-                <p className="text-xs font-bold uppercase tracking-wider text-white/60">Claim timeline · sample</p>
-                <ul className="mt-3 space-y-2"><li>Status: Notice sent</li><li>Regime: Montreal Convention</li><li>Next step: File the formal claim</li><li>Evidence: 6 of 9 ticked</li></ul>
-              </div>
+              <h2 className="text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">Recovering in <span className="serif-i">4 simple steps.</span></h2>
+              <div className="mx-auto mt-5 flex items-center justify-center gap-2" aria-hidden><span className="h-1.5 w-1.5 rounded-full bg-accent" /><span className="h-px w-24 bg-white/30" /></div>
+              <p className="mx-auto mt-5 max-w-xl text-white/80">From the first photo to the final payment, ClaimDesk keeps every case moving.</p>
             </Reveal>
-            <ol className="space-y-3">
+            <ol className="relative mx-auto mt-12 grid max-w-md gap-9 text-left lg:mt-28 lg:max-w-none lg:grid-cols-4 lg:gap-0 lg:border-t lg:border-white/25 lg:text-center">
               {steps.map((s, i) => (
-                <Reveal key={s.title} as="li" delay={i * 80}><div className="step flex gap-4 p-5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0c1257]">{i + 1}</span><div><h3 className="font-bold text-white">{s.title}</h3><p className="mt-1 text-sm text-white/75">{s.text}</p></div></div></Reveal>
+                <Reveal key={s.title} as="li" delay={i * 80} className="relative flex gap-4 lg:block lg:border-l lg:border-white/25 lg:px-6 lg:pb-4 lg:pt-12 lg:last:border-r">
+                  {i < steps.length - 1 && <span className="absolute left-7 top-16 -bottom-9 w-px bg-white/25 lg:hidden" aria-hidden />}
+                  <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white shadow-xl shadow-black/30 ring-4 ring-white/15 lg:absolute lg:-top-10 lg:left-1/2 lg:h-20 lg:w-20 lg:-translate-x-1/2" style={{ background: 'linear-gradient(145deg, #5b82ff, #2f4fe0)' }}><s.icon className="h-6 w-6 lg:h-8 lg:w-8" aria-hidden /></span>
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.2em] text-accent lg:mt-6">STEP {i + 1}</p>
+                    <h3 className="mt-1 text-base font-extrabold uppercase tracking-wide text-white lg:mt-2 lg:text-lg">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/75 lg:mx-auto lg:mt-3 lg:max-w-[16rem]">{s.text}</p>
+                  </div>
+                </Reveal>
               ))}
             </ol>
           </div>
+          <div className="relative mx-auto mt-2 h-[240px] lg:-mt-16 sm:h-[290px] lg:h-[330px]">
+            <TiltedPhone src="/screens/dashboard.webp" alt="ClaimDesk dashboard on a phone" className="absolute inset-x-0 top-0" />
+          </div>
+        </section>
 
-          <div id="coverage" className="mx-auto mt-28 max-w-6xl scroll-mt-20">
+        {/* Live tracking style section */}
+        <section className="cloud-soft px-5 pb-24 pt-48 sm:pt-60 lg:pt-72">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+            <Reveal>
+              <Eyebrow>Deadlines</Eyebrow>
+              <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Know exactly <span className="serif-i text-primary">when it is due.</span></h2>
+              <p className="mt-5 max-w-md text-muted">No more guessing. Pick the regime, the claim type and the delivery date. ClaimDesk shows the notice deadline, the time bar and the liability limit, with the rule and its source beside each one.</p>
+              <ul className="mt-6 space-y-3">{['Air, road, sea and UK forwarding terms built in', 'Rule and source shown beside every date', 'Colour-coded urgency across all your cases'].map((p) => <li key={p} className="flex items-start gap-3 text-sm text-soft"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"><Check className="h-3.5 w-3.5" aria-hidden /></span>{p}</li>)}</ul>
+              <Link href="#features" className="btn-grad mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-bold text-white">Explore features <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            </Reveal>
+            <Reveal delay={120}><TrackCard /></Reveal>
+          </div>
+        </section>
+
+        {/* Coverage (indigo band) */}
+        <section data-theme="dark" className="sec-indigo px-5 py-24 text-text">
+          <div id="coverage" className="mx-auto max-w-6xl scroll-mt-20">
             <Reveal className="text-center"><Eyebrow>Coverage</Eyebrow><h2 className="mt-4 text-4xl font-medium tracking-tight text-white sm:text-5xl">Rules built in <span className="serif-i">for four regimes.</span></h2><p className="mx-auto mt-3 max-w-lg text-white/75">Each rule shows its source so you can verify it against your own contract.</p></Reveal>
             <div className="mt-12 grid items-center gap-8 lg:grid-cols-2">
               <div className="grid gap-4 sm:grid-cols-2">
