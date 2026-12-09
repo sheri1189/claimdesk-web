@@ -9,7 +9,6 @@ import { Reveal, SpotCard } from '@/components/site/Reveal';
 import { Showcase } from '@/components/site/Showcase';
 import { StoreButtons } from '@/components/site/StoreButtons';
 import { Tilt } from '@/components/site/Tilt';
-import { TiltedPhone } from '@/components/site/TiltedPhone';
 import { TrackCard } from '@/components/site/TrackCard';
 import { Track } from '@/components/site/Track';
 
@@ -161,7 +160,7 @@ export default function Home() {
         </section>
 
         {/* Steps on a photo-style background with a tilted phone */}
-        <section id="how" data-theme="dark" className="relative z-20 scroll-mt-20 px-5 pt-24 text-text">
+        <section id="how" data-theme="dark" className="relative z-20 scroll-mt-20 overflow-x-clip px-5 pt-24 text-text">
           <div className="absolute inset-0 overflow-hidden" aria-hidden>
             <div className="absolute inset-0 bg-[#0a1050] bg-cover bg-[position:50%_72%]" style={{ backgroundImage: `url('${HOW_BG}')` }} />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(8,14,80,.80) 0%, rgba(10,20,110,.68) 50%, rgba(6,10,60,.88) 100%)' }} />
@@ -186,13 +185,14 @@ export default function Home() {
               ))}
             </ol>
           </div>
-          <div className="relative mx-auto mt-2 h-[240px] lg:-mt-16 sm:h-[290px] lg:h-[330px]">
-            <TiltedPhone src="/screens/dashboard.webp" alt="ClaimDesk dashboard on a phone" className="absolute inset-x-0 top-0" />
+          <div className="relative mx-auto mt-4 flex h-[150px] justify-center sm:h-[230px] lg:-mt-6 lg:h-[300px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/screens/phone-tilt.webp" alt="ClaimDesk dashboard on a phone" width={1055} height={665} loading="lazy" className="absolute top-0 w-[112%] max-w-none sm:w-[640px] lg:w-[860px]" style={{ filter: 'drop-shadow(0 40px 36px rgba(4,8,50,.45))' }} />
           </div>
         </section>
 
         {/* Live tracking style section */}
-        <section className="cloud-soft px-5 pb-24 pt-48 sm:pt-60 lg:pt-72">
+        <section className="cloud-soft px-5 pb-24 pt-36 sm:pt-44 lg:pt-56">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
             <Reveal>
               <Eyebrow>Deadlines</Eyebrow>
