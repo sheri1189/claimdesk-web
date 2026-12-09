@@ -175,7 +175,7 @@ export default function Home() {
               {steps.map((s, i) => (
                 <Reveal key={s.title} as="li" delay={i * 80} className="relative flex gap-4 lg:block lg:border-l lg:border-white/25 lg:px-6 lg:pb-4 lg:pt-12 lg:last:border-r">
                   {i < steps.length - 1 && <span className="absolute left-7 top-16 -bottom-9 w-px bg-white/25 lg:hidden" aria-hidden />}
-                  <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white shadow-xl shadow-black/30 ring-4 ring-white/15 lg:absolute lg:-top-10 lg:left-1/2 lg:h-20 lg:w-20 lg:-translate-x-1/2" style={{ background: 'linear-gradient(145deg, #5b82ff, #2f4fe0)' }}><s.icon className="h-6 w-6 lg:h-8 lg:w-8" aria-hidden /></span>
+                  <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-[#2f4fe0] shadow-xl shadow-black/30 ring-4 ring-white/25 lg:absolute lg:-top-10 lg:left-1/2 lg:h-20 lg:w-20 lg:-translate-x-1/2" ><s.icon className="h-6 w-6 lg:h-8 lg:w-8" aria-hidden /></span>
                   <div>
                     <p className="text-xs font-bold tracking-[0.2em] text-accent lg:mt-6">STEP {i + 1}</p>
                     <h3 className="mt-1 text-base font-extrabold uppercase tracking-wide text-white lg:mt-2 lg:text-lg">{s.title}</h3>

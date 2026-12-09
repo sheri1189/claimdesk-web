@@ -21,12 +21,12 @@ function PlayIcon({ className }: { className?: string }) {
   );
 }
 
-function Btn({ href, ready, onClick, small, label, store, icon }: { href: string; ready: boolean; onClick: () => void; small: string; label: string; store: string; icon: React.ReactNode }) {
+function Btn({ href, ready, onClick, store, icon }: { href: string; ready: boolean; onClick: () => void; store: string; icon: React.ReactNode }) {
   return (
-    <a href={ready ? href : '#download'} onClick={ready ? onClick : undefined} {...(ready ? { rel: 'noopener' } : {})} aria-label={ready ? `${label} ${store}` : `${store}: coming soon`}
-      className="group relative inline-flex min-w-[190px] items-center gap-3 rounded-2xl border border-white/20 bg-black px-5 py-3 text-white shadow-lg shadow-blue-950/40 transition hover:-translate-y-0.5 hover:border-white/50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-      <span className="h-7 w-7 shrink-0">{icon}</span>
-      <span className="text-left leading-tight"><span className="block text-[10px] font-semibold uppercase tracking-wider text-white/70">{small}</span><span className="block text-lg font-bold">{store}</span></span>
+    <a href={ready ? href : '#download'} onClick={ready ? onClick : undefined} {...(ready ? { rel: 'noopener' } : {})} aria-label={ready ? `Get ClaimDesk on ${store}` : `${store}: coming soon`}
+      className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black px-5 py-3 text-white shadow-lg shadow-blue-950/40 transition hover:-translate-y-0.5 hover:border-white/50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+      <span className="h-6 w-6 shrink-0">{icon}</span>
+      <span className="text-base font-bold">{store}</span>
       {!ready ? <span className="absolute -right-2 -top-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#04201f]">Soon</span> : null}
     </a>
   );
@@ -35,8 +35,8 @@ function Btn({ href, ready, onClick, small, label, store, icon }: { href: string
 export function StoreButtons({ className }: { className?: string }) {
   return (
     <div className={clsx('flex flex-wrap items-center gap-3', className)}>
-      <Btn href={androidUrl} ready={Boolean(androidUrl)} onClick={() => track('download_android')} small={androidUrl && !PLAY ? 'Direct download' : 'Get it on'} label="Get it on" store={androidUrl && !PLAY ? 'Android (APK)' : 'Google Play'} icon={<PlayIcon className="h-7 w-7" />} />
-      <Btn href={iosUrl} ready={Boolean(iosUrl)} onClick={() => track('download_ios')} small="Download on the" label="Download on the" store="App Store" icon={<Apple className="h-7 w-7" aria-hidden />} />
+      <Btn href={androidUrl} ready={Boolean(androidUrl)} onClick={() => track('download_android')} store="Google Play" icon={<PlayIcon className="h-6 w-6" />} />
+      <Btn href={iosUrl} ready={Boolean(iosUrl)} onClick={() => track('download_ios')} store="App Store" icon={<Apple className="h-6 w-6" aria-hidden />} />
     </div>
   );
 }

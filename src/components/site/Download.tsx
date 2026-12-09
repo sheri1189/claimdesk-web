@@ -1,5 +1,5 @@
 'use client';
-import { Download as DlIcon, QrCode, ShieldCheck, Smartphone } from 'lucide-react';
+import { QrCode, ShieldCheck, Smartphone } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { Phone } from './Phone';
 import { StoreButtons } from './StoreButtons';
@@ -16,8 +16,7 @@ export function DownloadSection() {
           <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">Your claims, <span className="serif-i">in your pocket.</span></h2>
           <p className="mt-4 max-w-md text-white/85">Snap damage photos on the spot, check deadlines on the move and get reminders on your phone.</p>
           <StoreButtons className="mt-8" />
-          {play && apk ? <a href={apk} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white/90 underline-offset-4 hover:underline"><DlIcon className="h-4 w-4" aria-hidden /> Or download the Android file (APK) directly</a> : null}
-          {!apk && !play ? <p className="mt-4 text-sm text-white/80">The store listings are being prepared. Buttons marked Soon will go live as soon as the apps are published.</p> : null}
+          {!apk && !play ? <p className="mt-4 text-sm text-white/80">Store buttons go live once the apps are published.</p> : null}
           <ul className="mt-8 space-y-2.5 text-sm text-white/90">
             {[[ShieldCheck, 'Each company only ever sees its own data'], [QrCode, 'Create your account inside the app in a minute']].map(([Icon, t]) => { const I = Icon as typeof ShieldCheck; return <li key={t as string} className="flex items-start gap-3"><I className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden /> {t as string}</li>; })}
           </ul>
